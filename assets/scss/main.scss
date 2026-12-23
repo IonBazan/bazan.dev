@@ -242,7 +242,7 @@ h6, .h6 { font-size: 1em; }
 
 .error-details {
   h1 {
-    font-size: 12rem;
+    font-size: clamp(6rem, 40vw, 12rem);
   }
 }
 
