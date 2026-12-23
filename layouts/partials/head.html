@@ -1,6 +1,6 @@
 {{- $title := printf "%s%s" (cond (ne .Title .Site.Title) (printf "%s • " .Title) "") .Site.Title -}}
 {{- $description := hugo.Data.resume.summary | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | chomp -}}
-{{- $image := ((resources.Get "img/profile.jpeg").Process "resize 600x q100 webp") -}}
+{{- $image := ((resources.Get "img/profile.jpeg").Process "resize 600x q90 webp") -}}
 <meta charset="utf-8" />
 <title>{{ $title }}</title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
