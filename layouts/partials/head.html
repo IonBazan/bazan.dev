@@ -35,6 +35,7 @@
     })();
 </script>
 {{ partial "structured-data.html" . }}
+{{ with (templates.Defer (dict "key" "css")) }}
 {{ with resources.Get "scss/main.scss" }}
     {{ $opts := dict
     "targetPath" "css/main.css"
@@ -42,7 +43,7 @@
     "silenceDeprecations" (slice "if-function")
     "vars" site.Params.styles
     }}
-    {{ with . | toCSS $opts | postCSS | minify | fingerprint | resources.PostProcess  }}
+    {{ with . | toCSS $opts | postCSS | minify | fingerprint }}
         <link
             rel="stylesheet"
             href="{{ .RelPermalink }}"
@@ -51,5 +52,6 @@
             {{- end }}
         />
     {{ end }}
+{{ end }}
 {{ end }}
 {{- if hugo.IsProduction }}{{ partial "analytics.html" . }}{{ end -}}

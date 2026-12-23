@@ -6,6 +6,26 @@
     "HUGO_VERSION": "0.165.0",
     "DART_SASS_VERSION": "1.101.0"
   },
+  "headers": [
+    {
+      "source": "/(css|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/webfonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/",
