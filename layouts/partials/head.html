@@ -52,4 +52,4 @@
         />
     {{ end }}
 {{ end }}
-{{- if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end -}}
+{{- if hugo.IsProduction }}{{ partial "analytics.html" . }}{{ end -}}
