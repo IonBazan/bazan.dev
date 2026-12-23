@@ -1,5 +1,5 @@
 baseURL: "https://bazan.dev/"
-relativeURLs: true
+relativeURLs: false
 locale: en
 timezone: "Asia/Singapore"
 title: 'Ion Bazan'

@@ -148,8 +148,9 @@ h6, .h6 { font-size: 1em; }
 }
 
 // Bulma's reset strips list bullets; restore them for nested sidebar lists
-// (e.g. the Skills sub-lists) that previously used the browser default.
-.sidebar-section ul ul {
+// (e.g. the Skills sub-lists) and job descriptions.
+.sidebar-section ul ul,
+#experience .item ul {
   list-style: disc;
   margin-left: 1.25rem;
 }
