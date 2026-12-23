@@ -1,10 +1,10 @@
 {{ $details := dict }}
 {{ if .repo }}
-    {{ $details = resources.GetRemote (printf "https://api.github.com/repos/%s" .repo) | transform.Unmarshal }}
+    {{ $details = dict "html_url" (printf "https://github.com/%s" .repo) }}
+    {{ $details = merge $details (partial "_remote_json.html" (printf "https://api.github.com/repos/%s" .repo)) }}
 {{ end }}
 {{ if .packagist }}
-    {{ $packagistDetails := resources.GetRemote (printf "%s.json" .packagist) | transform.Unmarshal }}
-    {{ $details = merge $details $packagistDetails }}
+    {{ $details = merge $details (partial "_remote_json.html" (printf "%s.json" .packagist)) }}
 {{ end }}
 {{ with (merge $details .) }}
 <div class="item column mb-3 print-page-break-avoid {{ if .html_url }}is-6{{ else }}is-12{{ end }}">
@@ -33,7 +33,9 @@
             {{ if isset . "package" }}
             <span class="tag is-rounded"><i class="fas fa-fw fa-download"></i> {{ partial "_human_number.html" .package.downloads.total }}</span>
             {{ end }}
-            <span class="tag is-rounded">{{ .language }}</span>
+            {{ with .language }}
+            <span class="tag is-rounded">{{ . }}</span>
+            {{ end }}
             {{ range .keywords }}
             <span class="tag is-rounded">{{ . }}</span>
             {{ end }}

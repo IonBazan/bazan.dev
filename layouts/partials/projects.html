@@ -1,4 +1,4 @@
-<section id="projects" class="pt-3">
+<section id="{{ .title | anchorize }}" class="pt-3">
     <h4 class="section-heading">{{ .title }}</h4>
     <div class="columns is-multiline">
     {{ range sort .projects "order" }}

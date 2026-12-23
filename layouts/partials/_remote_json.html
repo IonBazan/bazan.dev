@@ -1,0 +1,9 @@
+{{- $data := dict -}}
+{{- with try (resources.GetRemote . | transform.Unmarshal) -}}
+    {{- with .Err -}}
+        {{- warnf "Failed to fetch project details: %s" . -}}
+    {{- else with .Value -}}
+        {{- $data = . -}}
+    {{- end -}}
+{{- end -}}
+{{- return $data -}}

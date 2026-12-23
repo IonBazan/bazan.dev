@@ -2,6 +2,7 @@ baseURL: "https://bazan.dev/"
 relativeURLs: false
 locale: en
 timezone: "Asia/Singapore"
+timeout: 10s
 title: 'Ion Bazan'
 disableKinds: [sitemap, RSS, taxonomy]
 build:

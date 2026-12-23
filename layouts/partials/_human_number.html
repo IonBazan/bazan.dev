@@ -1,7 +1,9 @@
-{{- if ge . (mul 1000  1000) -}}
-    {{- (div . (mul 1000 1000)) | lang.FormatNumber 0 -}}M
+{{- if ge . 1e9 -}}
+    {{- div (math.Round (div . 1e8)) 10 -}}B
+{{- else if ge . 1e6 -}}
+    {{- div (math.Round (div . 1e5)) 10 -}}M
 {{- else if ge . 1000 -}}
-    {{- (div . 1000) | lang.FormatNumber 0 -}}k
+    {{- div (math.Round (div . 100.0)) 10 -}}k
 {{- else -}}
 {{- . | lang.FormatNumber 0 -}}
 {{- end -}}
