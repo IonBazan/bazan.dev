@@ -9,13 +9,13 @@
 {{ with (merge $details .) }}
 <div class="item column mb-3 print-page-break-avoid {{ if .html_url }}is-6{{ else }}is-12{{ end }}">
     <div class="item-heading">
-        <h5 class="item-title mb-0">
+        <h3 class="item-title mb-0 h5">
             {{ if .html_url }}
             <a href="{{ .html_url }}" class="has-text-dark" target="_blank">{{ .name }}</a>
             {{ else }}
             {{ .name }}
             {{ end }}
-        </h5>
+        </h3>
         {{ if .html_url }}
         <span class="hidden d-print-block is-size-7">{{ .html_url }}</span>
         {{ end }}

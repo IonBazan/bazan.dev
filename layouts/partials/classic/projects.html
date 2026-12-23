@@ -1,5 +1,5 @@
 <section id="{{ .title | anchorize }}" class="pt-0 print-page-break-avoid">
-    <h4 class="section-heading">{{ .title }}</h4>
+    <h2 class="section-heading h4">{{ .title }}</h2>
     <div class="columns is-multiline">
     {{ range sort .projects "order" }}
     {{ partial "classic/project_details.html" . }}

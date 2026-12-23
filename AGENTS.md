@@ -65,7 +65,7 @@ add/rename a field it reads (`contact.*`, `education`, `skills`, `experience`, `
 this partial in sync the same way you'd keep a `schemas/*.json` file in sync. Note the
 `jsonify | safeJS` at the end: Go's `html/template` doesn't recognize `application/ld+json` as a
 non-JS script type, so without `safeJS` the whole JSON blob gets double-escaped as an untrusted JS
-string — don't drop it. `worksFor` is derived from whichever `experience/*.yaml` entry has
+string — don't drop it. `jobTitle` and `worksFor` are derived from whichever `experience/*.yaml` entry has
 `end: ~` (the current role).
 
 ## Two resume layouts — keep them in mind

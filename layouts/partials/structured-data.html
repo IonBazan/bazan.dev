@@ -42,7 +42,7 @@
 -}}
 {{- range .experience -}}
     {{- if not .end -}}
-        {{- $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .company "url" .website)) -}}
+        {{- $person = merge $person (dict "jobTitle" .position "worksFor" (dict "@type" "Organization" "name" .company "url" .website)) -}}
     {{- end -}}
 {{- end -}}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
