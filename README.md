@@ -38,7 +38,7 @@ To ensure the website is simple and lightweight, tools and libraries are limited
 
 ## Development
 
-To run the website locally, you need to have Hugo installed on your machine. You can follow the [official installation guide](https://gohugo.io/getting-started/installing/) to install Hugo.
+To run the website locally, you need Node.js, [Hugo](https://gohugo.io/getting-started/installing/) and the standalone [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) installed on your machine. The `sass` npm package doesn't work with Hugo. The versions used in production are listed in [vercel.json](vercel.json).
 
 ```bash
 npm install
