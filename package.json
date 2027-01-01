@@ -6,7 +6,7 @@
     "bulma": "^1.0.4"
   },
   "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^8.0.0",
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "postcss": "^8.5.6",
     "postcss-cli": "^11.0.0"
   }
